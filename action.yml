@@ -82,7 +82,8 @@ runs:
         fi
         status=0
         "$HOME/.cargo/bin/wpguard" "${args[@]}" || status=$?
-        if [ "${FAIL_ON_FINDINGS}" = "true" ] && [ "${status}" -eq 1 ]; then
-          exit 1
+        if [ "${status}" -eq 1 ] && [ "${FAIL_ON_FINDINGS}" != "true" ]; then
+          # Findings were reported, but the caller asked not to fail on them.
+          exit 0
         fi
         exit "${status}"
