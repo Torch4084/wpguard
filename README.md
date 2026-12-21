@@ -139,6 +139,14 @@ wpguard scan . --format markdown --output report.md
 `wpguard` exits with status `1` when it reports a finding, so it drops straight
 into a CI pipeline. Pass `--exit-zero` if you would rather not fail the build.
 
+To see every rule that ships with the analyzer, and the full detail of a single
+one, including how to fix what it reports:
+
+```bash
+wpguard rules
+wpguard explain WP010
+```
+
 ## GitHub Action
 
 The SARIF output uploads straight to GitHub code scanning, so findings show up
