@@ -185,6 +185,9 @@ Drop a `wpguard.toml` next to your plugin:
 # Only report findings at or above this severity.
 severity = "medium"
 
+# Only run these rules. Leave this out to run all of them.
+rules = ["WP001", "WP003", "WP010"]
+
 # Never run these rules.
 exclude = ["WP031"]
 
